@@ -1,0 +1,134 @@
+/*
+ * 姓名:吴一鸣  学号：24002120305
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * LLM 实践测试展示页样式（紫色系）
+ */
+
+/* ========== 能力总览 ========== */
+.wym_llm_overview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  max-width: 900px;
+  margin: 0 auto 26px;
+}
+
+.wym_llm_stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 160px;
+  padding: 18px 22px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.wym_llm_stat_num {
+  font-size: 28px;
+  font-weight: bold;
+  color: #b39dff;
+}
+
+.wym_llm_stat_label {
+  font-size: 12px;
+  color: #93a7c9;
+  letter-spacing: 1px;
+}
+
+/* ========== 内容卡片 ========== */
+.wym_llm_card {
+  max-width: 900px;
+  margin: 0 auto 26px;
+  padding: 26px 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  animation: wym_llm_fade_in 0.35s ease;
+}
+
+.wym_llm_title {
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: #c3d0e8;
+  margin-bottom: 16px;
+  padding-left: 12px;
+  border-left: 4px solid #8a6bff;
+}
+
+.wym_llm_subtitle {
+  font-size: 14px;
+  color: #93a7c9;
+  margin: 14px 0 10px;
+}
+
+.wym_llm_note {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #7787a3;
+}
+
+/* ========== 测试记录表 ========== */
+.wym_llm_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wym_llm_table th {
+  text-align: left;
+  padding: 8px 12px;
+  color: #93a7c9;
+  font-weight: bold;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  white-space: nowrap;
+}
+
+.wym_llm_table td {
+  padding: 8px 12px;
+  color: #c9d4e8;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  vertical-align: top;
+}
+
+.wym_llm_table tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.wym_llm_table .wym_ok { color: #58d68d; }
+.wym_llm_table .wym_bad { color: #ec7063; }
+
+/* ========== 要点列表 ========== */
+.wym_llm_list {
+  margin: 6px 0;
+  padding-left: 22px;
+}
+
+.wym_llm_list li {
+  font-size: 13px;
+  color: #c9d4e8;
+  line-height: 1.9;
+}
+
+.wym_llm_list li::marker {
+  color: #b39dff;
+}
+
+/* ========== 实测截图 ========== */
+.wym_llm_shot {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes wym_llm_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

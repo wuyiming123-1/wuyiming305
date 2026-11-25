@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  图像识别页面：上传图片 -> 硅基流动视觉模型(Qwen3-VL)返回中文描述
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图像识别 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_vision.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">🔍</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">图像识别</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="wym_main">
+    <!-- 后端接口链接展示区 -->
+    <div class="wym_api_card">
+      <span class="wym_api_label">后端接口</span>
+      <code class="wym_api_method">POST</code>
+      <code class="wym_api_link" id="wym_api_link">http://localhost:8305/api/wym_vision</code>
+      <span class="wym_api_tip">视觉模型：<b>Qwen/Qwen3-VL-8B-Instruct</b>（硅基流动）</span>
+    </div>
+
+    <div class="wym_vision_card">
+      <h2 class="wym_vision_title">📤 上传图片</h2>
+      <p class="wym_vision_tip">支持 jpg / png / webp / gif，单张不超过 5MB，上传后由 AI 生成中文描述</p>
+
+      <div class="wym_vision_row">
+        <label class="wym_vision_file_btn" for="wym_vision_input">选择图片</label>
+        <input type="file" id="wym_vision_input" accept="image/jpeg,image/png,image/webp,image/gif" hidden>
+        <span class="wym_vision_file_name" id="wym_vision_file_name">未选择图片</span>
+        <button class="wym_vision_btn" id="wym_vision_btn" type="button" disabled>开始识别</button>
+      </div>
+
+      <!-- 图片预览 -->
+      <div class="wym_vision_preview_wrap" id="wym_vision_preview_wrap" style="display:none;">
+        <img class="wym_vision_preview" id="wym_vision_preview" alt="预览图">
+      </div>
+
+      <p class="wym_vision_result" id="wym_vision_result"></p>
+
+      <!-- 描述结果 -->
+      <div class="wym_vision_answer" id="wym_vision_answer" style="display:none;">
+        <p class="wym_vision_answer_label">🤖 AI 描述</p>
+        <p class="wym_vision_answer_text" id="wym_vision_answer_text"></p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+  <script src="js/wym_vision.js"></script>
+</body>
+</html>

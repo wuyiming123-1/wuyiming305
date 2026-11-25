@@ -1,0 +1,285 @@
+/*
+ * 姓名:吴一鸣  学号：24002120305
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * 知识库管理页样式：上传模块 + 文件表格 + 问答区
+ */
+
+/* ========== 接口卡片（绿色系） ========== */
+.wym_api_card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(46, 204, 113, 0.1);
+  border: 1px solid rgba(46, 204, 113, 0.35);
+}
+
+.wym_api_label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #7fdca4;
+  letter-spacing: 2px;
+}
+
+.wym_api_method {
+  font-size: 12px;
+  font-weight: bold;
+  color: #9cc0ff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(79, 140, 255, 0.15);
+  border: 1px solid rgba(79, 140, 255, 0.4);
+}
+
+.wym_api_link {
+  font-size: 13px;
+  font-family: Consolas, monospace;
+  color: #7db4ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  word-break: break-all;
+}
+
+.wym_api_tip {
+  font-size: 12px;
+  color: #93a7c9;
+}
+
+.wym_api_tip b {
+  color: #7fdca4;
+}
+
+/* ========== 功能卡片 ========== */
+.wym_kb_card {
+  max-width: 860px;
+  margin: 0 auto 24px;
+  padding: 26px 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  animation: wym_fade_in 0.35s ease;
+}
+
+.wym_kb_title {
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: #c3d0e8;
+  margin-bottom: 14px;
+  padding-left: 12px;
+  border-left: 4px solid #58d68d;
+}
+
+.wym_kb_tip {
+  font-size: 12px;
+  color: #7787a3;
+  margin-bottom: 16px;
+}
+
+/* ========== 上传模块 ========== */
+.wym_kb_upload_row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wym_kb_file_btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(90deg, #4f8cff, #8a6bff);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.wym_kb_file_btn:hover {
+  opacity: 0.88;
+}
+
+.wym_kb_file_name {
+  font-size: 13px;
+  color: #93a7c9;
+  flex: 1;
+  min-width: 160px;
+}
+
+.wym_kb_upload_btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.15s ease;
+}
+
+.wym_kb_upload_btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wym_kb_upload_btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+.wym_kb_result {
+  margin-top: 14px;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.wym_kb_result.wym_ok { color: #58d68d; }
+.wym_kb_result.wym_bad { color: #ec7063; }
+
+/* ========== 文件列表表格 ========== */
+.wym_kb_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.wym_kb_table th {
+  text-align: left;
+  color: #9cc0ff;
+  padding: 10px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.wym_kb_table td {
+  padding: 10px 12px;
+  color: #c6d2e6;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  word-break: break-all;
+}
+
+.wym_kb_table tr:hover td {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.wym_kb_loading {
+  text-align: center;
+  color: #7787a3;
+  padding: 20px !important;
+}
+
+.wym_kb_del_btn {
+  padding: 5px 14px;
+  font-size: 12px;
+  color: #ff8a80;
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.4);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+  white-space: nowrap;
+}
+
+.wym_kb_del_btn:hover {
+  background: rgba(231, 76, 60, 0.25);
+}
+
+/* ========== 问答模块 ========== */
+.wym_kb_ask_row {
+  display: flex;
+  gap: 12px;
+}
+
+.wym_kb_ask_input {
+  flex: 1;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #e8ecf4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wym_kb_ask_input::placeholder {
+  color: #5e6f8e;
+}
+
+.wym_kb_ask_input:focus {
+  border-color: #58d68d;
+  box-shadow: 0 0 0 3px rgba(46, 204, 113, 0.18);
+}
+
+.wym_kb_ask_btn {
+  padding: 12px 26px;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #fff;
+  background: linear-gradient(90deg, #27ae60, #2ecc71);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.wym_kb_ask_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* 回答区 */
+.wym_kb_answer {
+  margin-top: 18px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(46, 204, 113, 0.08);
+  border: 1px solid rgba(46, 204, 113, 0.3);
+  animation: wym_fade_in 0.35s ease;
+}
+
+.wym_kb_answer_text {
+  font-size: 14px;
+  color: #e8ecf4;
+  line-height: 1.8;
+  white-space: pre-wrap;
+  margin-bottom: 12px;
+}
+
+.wym_kb_sources_title {
+  font-size: 12px;
+  color: #7fdca4;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.wym_kb_source_item {
+  font-size: 12px;
+  color: #93a7c9;
+  line-height: 1.7;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 8px;
+}
+
+.wym_kb_source_item b {
+  color: #9cc0ff;
+}
+
+.wym_kb_source_score {
+  color: #58d68d;
+  font-family: Consolas, monospace;
+}
+
+@keyframes wym_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,143 @@
+/*
+ * 姓名:吴一鸣  学号：24002120305
+ * 时间：2026-11-20 | 大模型：GLM-5.3
+ * 数据库连接测试页样式：表单卡片 + 结果提示
+ */
+
+/* ========== 表单卡片 ========== */
+.wym_form_card {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 36px 40px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+
+.wym_form_title {
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: #c3d0e8;
+  margin-bottom: 28px;
+  padding-left: 12px;
+  border-left: 4px solid #4f8cff;
+}
+
+.wym_form_item {
+  margin-bottom: 20px;
+}
+
+.wym_form_label {
+  display: block;
+  font-size: 14px;
+  color: #93a7c9;
+  margin-bottom: 8px;
+}
+
+.wym_form_input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #e8ecf4;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.wym_form_input::placeholder {
+  color: #5e6f8e;
+}
+
+.wym_form_input:focus {
+  border-color: #4f8cff;
+  box-shadow: 0 0 0 3px rgba(79, 140, 255, 0.2);
+}
+
+.wym_form_btn {
+  width: 100%;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 4px;
+  color: #fff;
+  background: linear-gradient(90deg, #4f8cff, #8a6bff);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.15s ease;
+}
+
+.wym_form_btn:hover {
+  opacity: 0.9;
+}
+
+.wym_form_btn:active {
+  transform: scale(0.98);
+}
+
+.wym_form_btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ========== 返回首页标签 ========== */
+.wym_tag_link {
+  text-decoration: none;
+  color: #9cc0ff;
+  background: rgba(79, 140, 255, 0.18);
+  border-color: rgba(79, 140, 255, 0.45);
+}
+
+.wym_tag_link:hover {
+  background: rgba(79, 140, 255, 0.3);
+}
+
+/* ========== 结果提示区 ========== */
+.wym_result_area {
+  margin-top: 24px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  animation: wym_fade_in 0.35s ease;
+}
+
+/* 成功提示 */
+.wym_result_area.wym_result_success {
+  background: rgba(46, 204, 113, 0.12);
+  border: 1px solid rgba(46, 204, 113, 0.45);
+}
+
+/* 失败提示 */
+.wym_result_area.wym_result_error {
+  background: rgba(231, 76, 60, 0.12);
+  border: 1px solid rgba(231, 76, 60, 0.45);
+}
+
+.wym_result_msg {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.wym_result_success .wym_result_msg {
+  color: #58d68d;
+}
+
+.wym_result_error .wym_result_msg {
+  color: #ec7063;
+}
+
+.wym_result_detail {
+  font-size: 13px;
+  color: #9fb2d0;
+  line-height: 1.8;
+  word-break: break-all;
+}
+
+@keyframes wym_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

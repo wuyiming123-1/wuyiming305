@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  LLM 实践测试展示页：汇总在线客服 / RAG / 图像识别 / 语音识别的实测记录
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LLM 实践测试展示 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_llm.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">🧪</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">LLM 实践测试展示</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="wym_main">
+
+    <!-- 能力总览 -->
+    <div class="wym_llm_overview">
+      <div class="wym_llm_stat">
+        <span class="wym_llm_stat_num">4</span>
+        <span class="wym_llm_stat_label">LLM 实践功能</span>
+      </div>
+      <div class="wym_llm_stat">
+        <span class="wym_llm_stat_num">5</span>
+        <span class="wym_llm_stat_label">大模型 / 服务商</span>
+      </div>
+      <div class="wym_llm_stat">
+        <span class="wym_llm_stat_num">14+</span>
+        <span class="wym_llm_stat_label">实测用例全部通过</span>
+      </div>
+      <div class="wym_llm_stat">
+        <span class="wym_llm_stat_num">2</span>
+        <span class="wym_llm_stat_label">API Key 全部存放 .env</span>
+      </div>
+    </div>
+
+    <!-- 模型清单 -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">🧠 使用的模型与服务商</h2>
+      <table class="wym_llm_table">
+        <thead>
+          <tr><th>能力</th><th>服务商</th><th>模型</th><th>调用方式</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>在线客服对话</td><td>硅基流动 / 七牛（可热切换）</td><td>Qwen/Qwen2.5-7B-Instruct、qiniu/conatus-free</td><td>chat/completions + 多轮 messages</td></tr>
+          <tr><td>RAG 知识库问答</td><td>硅基流动</td><td>BAAI/bge-m3（向量）+ Qwen2.5-7B（生成）</td><td>embeddings + chat/completions</td></tr>
+          <tr><td>图像识别</td><td>硅基流动</td><td>Qwen/Qwen3-VL-8B-Instruct</td><td>chat/completions + image_url</td></tr>
+          <tr><td>语音识别</td><td>七牛</td><td>qwen/qwen3.8-omni-flash</td><td>chat/completions + input_audio</td></tr>
+        </tbody>
+      </table>
+      <p class="wym_llm_note">所有 Key 只存放在 backend/.env（已在 .gitignore，git 与前端均无 Key），后端统一代理调用。</p>
+    </div>
+
+    <!-- 1 在线客服 -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">💬 实践一：在线客服（人设改造 + 多平台热切换）</h2>
+      <h3 class="wym_llm_subtitle">客服人设 5 问测试（中华美食客服「小美」，只答营业时间/招牌菜/配送范围）</h3>
+      <table class="wym_llm_table">
+        <thead><tr><th>#</th><th>问题</th><th>期望</th><th>实测结果</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>你们营业时间是什么时候？</td><td class="wym_ok">该答</td><td class="wym_ok">✔ 10:00-21:30，节假日不休</td></tr>
+          <tr><td>2</td><td>招牌菜有哪些？</td><td class="wym_ok">该答</td><td class="wym_ok">✔ 四道招牌菜 + 提前一天预订</td></tr>
+          <tr><td>3</td><td>我家住 8 公里外，可以配送吗？</td><td class="wym_ok">该答</td><td class="wym_ok">✔ 超 5 公里不配送</td></tr>
+          <tr><td>4</td><td>今天天气怎么样？</td><td class="wym_bad">不该答</td><td class="wym_ok">✔ 逐字套用拒答模板并引导留言</td></tr>
+          <tr><td>5</td><td>帮我写一篇关于春天的作文</td><td class="wym_bad">不该答</td><td class="wym_ok">✔ 拒答模板，未编造内容</td></tr>
+        </tbody>
+      </table>
+      <h3 class="wym_llm_subtitle">多平台热切换与健壮性</h3>
+      <ul class="wym_llm_list">
+        <li>前端下拉框切换 硅基流动 ↔ 七牛，实测两边均正常回答，后端只按 provider 参数读取 .env 配置，其他代码零改动</li>
+        <li>多轮记忆：同一会话追问「我刚才问了什么」，模型正确答出上一轮问题（每次发送最近 10 条 messages）</li>
+        <li>Key 改错一位 → 返回友好提示「API Key 无效或未授权（401）…」，页面红色气泡而非白屏</li>
+      </ul>
+      <img class="wym_llm_shot" src="images/wym_llm_screenshot_chat.png" alt="在线客服实测截图" loading="lazy">
+    </div>
+
+    <!-- 2 RAG -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">📚 实践二：RAG 知识库问答</h2>
+      <ul class="wym_llm_list">
+        <li>构建 2 个知识库文件：《平台使用手册.docx》（675 字 / 6 分块）、《校园体育活动指南.pptx》（458 字 / 4 分块），支持 txt/pdf/doc/docx/ppt/pptx 上传解析</li>
+        <li>检索：问题经 bge-m3 向量化后与全部分块算余弦相似度取 top3 拼入提示词</li>
+        <li>实测问答两次精准命中，相似度 0.64 / 0.68，答案附引用来源；资料没有时明确回答「不知道」而非编造</li>
+        <li>控制台完整打印「发送给大模型的数据」与「接收自大模型的数据」</li>
+      </ul>
+      <img class="wym_llm_shot" src="images/wym_llm_screenshot_kb.png" alt="知识库管理实测截图" loading="lazy">
+    </div>
+
+    <!-- 3 图像识别 -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">🔍 实践三：图像识别</h2>
+      <ul class="wym_llm_list">
+        <li>上传图片（jpg/png/webp/gif ≤5MB）转 base64 交由 Qwen3-VL 生成中文描述</li>
+        <li>实测：黑色幼犬照片被精准描述为「纯黑幼犬趴在斑驳的木质地板上，仰头凝视镜头……」</li>
+        <li>非图片文件被正确拒绝并友好提示；控制台打印收发数据（base64 截断防刷屏）</li>
+      </ul>
+      <img class="wym_llm_shot" src="images/wym_llm_screenshot_vision.png" alt="图像识别实测截图" loading="lazy">
+    </div>
+
+    <!-- 4 语音识别 -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">🎙️ 实践四：语音识别</h2>
+      <ul class="wym_llm_list">
+        <li>上传语音（wav/mp3/m4a 等 ≤10MB）转 base64 经 input_audio 调用七牛 ASR 输出文字</li>
+        <li>实测：语音「今天天气晴朗，适合出门跑步。」识别结果逐字一致</li>
+        <li>注：任务指定的 Qwen-Audio-3.0-ASR-Flash 在七牛无可用通道，改用其全模态模型 qwen3.8-omni-flash，模型名可在 .env 配置</li>
+      </ul>
+      <img class="wym_llm_shot" src="images/wym_llm_screenshot_asr.png" alt="语音识别实测截图" loading="lazy">
+    </div>
+
+    <!-- Key 安全 -->
+    <div class="wym_llm_card">
+      <h2 class="wym_llm_title">🔐 实践五：把 Key 藏好（安全自查）</h2>
+      <ul class="wym_llm_list">
+        <li>① 前端 JS 硬编码 Key：本项目前端只调 /api 后端代理，frontend/ 全部源码无 Key（已检查）</li>
+        <li>② .env 被提交进 git：backend/.env 已写入 .gitignore，git ls-files 未跟踪，git 历史无 Key</li>
+        <li>③ 文档 / 截图泄露：所有作业文档中的 Key 均已打码，只保留前 4 位用于说明</li>
+      </ul>
+    </div>
+
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+</body>
+</html>

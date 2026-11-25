@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  在线客服页面：基于硅基流动 AI 大模型的智能对话客服
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>在线客服 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_service.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">🤖</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">在线客服（中华美食）</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体：接口信息 + 聊天窗口 -->
+  <main class="wym_main">
+    <!-- 后端接口链接展示区 -->
+    <div class="wym_api_card">
+      <span class="wym_api_label">后端接口</span>
+      <code class="wym_api_method">POST</code>
+      <code class="wym_api_link" id="wym_api_link">http://localhost:8305/api/wym_chat_send</code>
+      <label class="wym_provider_label" for="wym_provider_select">服务商</label>
+      <select class="wym_provider_select" id="wym_provider_select">
+        <option value="siliconflow">硅基流动</option>
+        <option value="qiniu">七牛</option>
+      </select>
+      <span class="wym_api_tip">当前模型：<b id="wym_model_name">-</b></span>
+    </div>
+
+    <!-- 聊天窗口 -->
+    <div class="wym_chat_card">
+      <div class="wym_chat_head">
+        <span class="wym_chat_bot_name">中华美食在线客服 · 小美</span>
+        <span class="wym_chat_status" id="wym_chat_status">在线</span>
+      </div>
+
+      <!-- 消息列表（由 JS 渲染） -->
+      <div class="wym_chat_body" id="wym_chat_body"></div>
+
+      <!-- 输入区 -->
+      <div class="wym_chat_foot">
+        <input class="wym_chat_input" type="text" id="wym_chat_input"
+               placeholder="请输入您的问题，例如：怎么查看体育新闻？" maxlength="500">
+        <button class="wym_chat_send" id="wym_chat_send_btn" type="button">发送</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+  <script src="js/wym_service.js"></script>
+</body>
+</html>

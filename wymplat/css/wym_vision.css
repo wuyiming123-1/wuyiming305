@@ -1,0 +1,185 @@
+/*
+ * 姓名:吴一鸣  学号：24002120305
+ * 时间：2026-11-25 | 大模型：GLM-5.3-Flash
+ * 图像识别页面样式
+ */
+
+/* ========== 接口卡片（青色系） ========== */
+.wym_api_card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(26, 188, 156, 0.1);
+  border: 1px solid rgba(26, 188, 156, 0.35);
+}
+
+.wym_api_label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #76e8cd;
+  letter-spacing: 2px;
+}
+
+.wym_api_method {
+  font-size: 12px;
+  font-weight: bold;
+  color: #9cc0ff;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(79, 140, 255, 0.15);
+  border: 1px solid rgba(79, 140, 255, 0.4);
+}
+
+.wym_api_link {
+  font-size: 13px;
+  font-family: Consolas, monospace;
+  color: #7db4ff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  word-break: break-all;
+}
+
+.wym_api_tip {
+  font-size: 12px;
+  color: #93a7c9;
+}
+
+.wym_api_tip b {
+  color: #76e8cd;
+}
+
+/* ========== 主卡片 ========== */
+.wym_vision_card {
+  max-width: 720px;
+  margin: 0 auto 24px;
+  padding: 26px 30px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  animation: wym_fade_in 0.35s ease;
+}
+
+.wym_vision_title {
+  font-size: 17px;
+  letter-spacing: 1px;
+  color: #c3d0e8;
+  margin-bottom: 12px;
+  padding-left: 12px;
+  border-left: 4px solid #1abc9c;
+}
+
+.wym_vision_tip {
+  font-size: 12px;
+  color: #7787a3;
+  margin-bottom: 16px;
+}
+
+/* ========== 上传行 ========== */
+.wym_vision_row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.wym_vision_file_btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  color: #fff;
+  background: linear-gradient(90deg, #4f8cff, #8a6bff);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease;
+}
+
+.wym_vision_file_btn:hover {
+  opacity: 0.88;
+}
+
+.wym_vision_file_name {
+  font-size: 13px;
+  color: #93a7c9;
+  flex: 1;
+  min-width: 160px;
+}
+
+.wym_vision_btn {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #fff;
+  background: linear-gradient(90deg, #16a085, #1abc9c);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: opacity 0.25s ease, transform 0.15s ease;
+}
+
+.wym_vision_btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.wym_vision_btn:not(:disabled):active {
+  transform: scale(0.97);
+}
+
+/* ========== 预览图 ========== */
+.wym_vision_preview_wrap {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.wym_vision_preview {
+  max-width: 100%;
+  max-height: 320px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* ========== 结果提示 ========== */
+.wym_vision_result {
+  margin-top: 14px;
+  font-size: 13px;
+  min-height: 18px;
+}
+
+.wym_vision_result.wym_ok { color: #58d68d; }
+.wym_vision_result.wym_bad { color: #ec7063; }
+
+/* ========== AI 描述 ========== */
+.wym_vision_answer {
+  margin-top: 16px;
+  padding: 18px 20px;
+  border-radius: 12px;
+  background: rgba(26, 188, 156, 0.08);
+  border: 1px solid rgba(26, 188, 156, 0.3);
+  animation: wym_fade_in 0.35s ease;
+}
+
+.wym_vision_answer_label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #76e8cd;
+  margin-bottom: 8px;
+}
+
+.wym_vision_answer_text {
+  font-size: 14px;
+  color: #e8ecf4;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+@keyframes wym_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

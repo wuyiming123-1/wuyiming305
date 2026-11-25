@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-20 | 大模型：GLM-5.3
+  图文列表页：展示后端接口链接与数据库中的图文数据
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>图文列表 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_gallery.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">🖼️</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">图文列表</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体：接口信息 + 图文列表 -->
+  <main class="wym_main">
+    <!-- 后端接口链接展示区 -->
+    <div class="wym_api_card">
+      <span class="wym_api_label">后端接口</span>
+      <code class="wym_api_method">GET</code>
+      <a class="wym_api_link" id="wym_api_link" href="/api/wym_gallery_list" target="_blank">/api/wym_gallery_list</a>
+      <span class="wym_api_tip">点击链接可直接查看 JSON 数据（共 <b id="wym_api_total">-</b> 条）</span>
+    </div>
+
+    <!-- 加载中提示 -->
+    <p class="wym_loading" id="wym_loading">正在加载图文数据...</p>
+
+    <!-- 图文网格（由 JS 渲染） -->
+    <div class="wym_gallery_grid" id="wym_gallery_grid"></div>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+  <script src="js/wym_gallery.js"></script>
+</body>
+</html>

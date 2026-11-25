@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-25 | 大模型：GLM-5.3-Flash
+  知识库管理页：文件上传 + 知识库列表管理 + 基于知识库的 RAG 问答
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>知识库管理 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_kb.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">📚</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">知识库管理（RAG）</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体 -->
+  <main class="wym_main">
+    <!-- 后端接口链接展示区 -->
+    <div class="wym_api_card">
+      <span class="wym_api_label">后端接口</span>
+      <code class="wym_api_method">POST</code>
+      <code class="wym_api_link">http://localhost:8305/api/wym_kb_upload</code>
+      <code class="wym_api_method">POST</code>
+      <code class="wym_api_link">/api/wym_kb_ask</code>
+      <span class="wym_api_tip">向量模型：<b>BAAI/bge-m3</b> · 对话模型：<b id="wym_model_name">-</b></span>
+    </div>
+
+    <!-- 上传模块 -->
+    <div class="wym_kb_card">
+      <h2 class="wym_kb_title">📤 知识库文件上传</h2>
+      <p class="wym_kb_tip">支持 txt / pdf / doc / docx / ppt / pptx，单文件不超过 10MB；上传后自动解析、分块并向量化入库</p>
+      <div class="wym_kb_upload_row">
+        <label class="wym_kb_file_btn" for="wym_kb_file_input">选择文件</label>
+        <input type="file" id="wym_kb_file_input" accept=".txt,.pdf,.doc,.docx,.ppt,.pptx" hidden>
+        <span class="wym_kb_file_name" id="wym_kb_file_name">未选择文件</span>
+        <button class="wym_kb_upload_btn" id="wym_kb_upload_btn" type="button" disabled>上传并解析</button>
+      </div>
+      <p class="wym_kb_result" id="wym_kb_upload_result"></p>
+    </div>
+
+    <!-- 知识库文件列表 -->
+    <div class="wym_kb_card">
+      <h2 class="wym_kb_title">🗂️ 知识库文件列表</h2>
+      <table class="wym_kb_table">
+        <thead>
+          <tr>
+            <th>文件名</th><th>类型</th><th>大小</th><th>字符数</th><th>分块数</th><th>上传时间</th><th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="wym_kb_file_tbody">
+          <tr><td colspan="7" class="wym_kb_loading">正在加载...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 知识库问答 -->
+    <div class="wym_kb_card">
+      <h2 class="wym_kb_title">💬 知识库问答</h2>
+      <div class="wym_kb_ask_row">
+        <input class="wym_kb_ask_input" type="text" id="wym_kb_ask_input"
+               placeholder="例如：篮球联赛怎么报名？平台有哪些功能？" maxlength="500">
+        <button class="wym_kb_ask_btn" id="wym_kb_ask_btn" type="button">提问</button>
+      </div>
+      <div class="wym_kb_answer" id="wym_kb_answer" style="display:none;">
+        <p class="wym_kb_answer_text" id="wym_kb_answer_text"></p>
+        <div class="wym_kb_sources" id="wym_kb_sources"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+  <script src="js/wym_kb.js"></script>
+</body>
+</html>

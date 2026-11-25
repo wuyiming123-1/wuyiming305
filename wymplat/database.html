@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-20 | 大模型：GLM-5.3
+  数据库连接测试页：输入用户名密码，测试 MySQL 连接
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据库连接测试 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+  <link rel="stylesheet" href="css/wym_database.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">DB</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">数据库连接测试</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <a class="wym_tag wym_tag_link" href="index.html">← 返回首页</a>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体：连接表单 -->
+  <main class="wym_main">
+    <div class="wym_form_card">
+      <h2 class="wym_form_title">MySQL 连接配置</h2>
+
+      <div class="wym_form_item">
+        <label class="wym_form_label" for="wym_db_user">用户名</label>
+        <input class="wym_form_input" type="text" id="wym_db_user" value="root" placeholder="请输入数据库用户名">
+      </div>
+
+      <div class="wym_form_item">
+        <label class="wym_form_label" for="wym_db_pwd">密码</label>
+        <input class="wym_form_input" type="password" id="wym_db_pwd" value="wuyiming510" placeholder="请输入数据库密码">
+      </div>
+
+      <button class="wym_form_btn" id="wym_db_btn" type="button">测试连接</button>
+
+      <!-- 结果提示区 -->
+      <div class="wym_result_area" id="wym_result_area" style="display:none;">
+        <p class="wym_result_msg" id="wym_result_msg"></p>
+        <div class="wym_result_detail" id="wym_result_detail"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+  <script src="js/wym_database.js"></script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+/*
+ * 姓名:吴一鸣  学号：24002120305
+ * 时间：2026-11-20 | 大模型：GLM-5.3
+ * 体育新闻列表页样式：接口信息卡片 + 新闻卡片列表
+ */
+
+/* ========== 接口信息卡片 ========== */
+.wym_api_card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 24px;
+  padding: 14px 20px;
+  border-radius: 12px;
+  background: rgba(79, 140, 255, 0.1);
+  border: 1px solid rgba(79, 140, 255, 0.35);
+}
+
+.wym_api_label {
+  font-size: 13px;
+  font-weight: bold;
+  color: #9cc0ff;
+  letter-spacing: 2px;
+}
+
+.wym_api_method {
+  font-size: 12px;
+  font-weight: bold;
+  color: #58d68d;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: rgba(46, 204, 113, 0.15);
+  border: 1px solid rgba(46, 204, 113, 0.4);
+}
+
+.wym_api_link {
+  font-size: 14px;
+  font-family: Consolas, monospace;
+  color: #7db4ff;
+  text-decoration: none;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  word-break: break-all;
+  transition: background 0.25s ease;
+}
+
+.wym_api_link:hover {
+  background: rgba(79, 140, 255, 0.2);
+}
+
+.wym_api_tip {
+  font-size: 12px;
+  color: #93a7c9;
+}
+
+.wym_api_tip b {
+  color: #9cc0ff;
+}
+
+/* ========== 加载提示 ========== */
+.wym_loading {
+  text-align: center;
+  color: #93a7c9;
+  font-size: 14px;
+  padding: 40px 0;
+  letter-spacing: 2px;
+}
+
+/* ========== 新闻列表 ========== */
+.wym_news_list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.wym_news_item {
+  padding: 22px 26px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(10px);
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  animation: wym_fade_in 0.35s ease;
+}
+
+.wym_news_item:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+}
+
+.wym_news_meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.wym_news_category {
+  font-size: 12px;
+  font-weight: bold;
+  color: #fff;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #4f8cff, #8a6bff);
+}
+
+.wym_news_time {
+  font-size: 12px;
+  color: #7787a3;
+}
+
+.wym_news_title {
+  font-size: 17px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  margin-bottom: 8px;
+}
+
+.wym_news_summary {
+  font-size: 13px;
+  color: #9fb2d0;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.wym_news_source {
+  font-size: 12px;
+  color: #93a7c9;
+}
+
+.wym_news_source::before {
+  content: ' 来源：';
+  color: #5e6f8e;
+}
+
+/* 加载失败提示 */
+.wym_news_error {
+  padding: 30px;
+  text-align: center;
+  font-size: 14px;
+  color: #ec7063;
+  border-radius: 12px;
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid rgba(231, 76, 60, 0.35);
+}
+
+@keyframes wym_fade_in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}

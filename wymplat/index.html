@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+  姓名:吴一鸣  学号：24002120305
+  时间：2026-11-20 | 大模型：GLM-5.3
+  项目首页：信息展示 + 页面导航，canvas 粒子背景动画
+-->
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>校园学习资源共享平台 | 吴一鸣</title>
+  <link rel="stylesheet" href="css/wym_style.css">
+</head>
+<body>
+  <!-- canvas 背景动画层 -->
+  <canvas id="wym_canvas_bg" class="wym_canvas_bg"></canvas>
+
+  <!-- 顶部信息区 -->
+  <header class="wym_header">
+    <div class="wym_header_inner">
+      <div class="wym_avatar">吴</div>
+      <div class="wym_header_info">
+        <h1 class="wym_project_name">校园学习资源共享平台</h1>
+        <p class="wym_sub_line">
+          <span class="wym_tag">姓名：吴一鸣</span>
+          <span class="wym_tag">学号：24002120305</span>
+          <span class="wym_tag wym_tag_cat">项目类别：自选</span>
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主体：页面导航 -->
+  <main class="wym_main">
+    <h2 class="wym_section_title">页面导航</h2>
+    <nav class="wym_nav_grid">
+      <!-- 所有已完成的 html 页面超链接（新建页面后在此追加） -->
+      <a class="wym_nav_card" href="index.html">
+        <span class="wym_nav_icon">🏠</span>
+        <span class="wym_nav_name">平台首页</span>
+        <span class="wym_nav_desc">项目信息展示与页面导航入口</span>
+      </a>
+      <a class="wym_nav_card" href="database.html">
+        <span class="wym_nav_icon">🗄️</span>
+        <span class="wym_nav_name">数据库连接测试</span>
+        <span class="wym_nav_desc">输入用户名密码测试 MySQL 连接</span>
+      </a>
+      <a class="wym_nav_card" href="news.html">
+        <span class="wym_nav_icon">📰</span>
+        <span class="wym_nav_name">体育新闻列表</span>
+        <span class="wym_nav_desc">展示后端接口链接与数据库新闻数据</span>
+      </a>
+      <a class="wym_nav_card" href="gallery.html">
+        <span class="wym_nav_icon">🖼️</span>
+        <span class="wym_nav_name">图文列表</span>
+        <span class="wym_nav_desc">展示后端接口链接与数据库图文数据</span>
+      </a>
+      <a class="wym_nav_card" href="service.html">
+        <span class="wym_nav_icon">🤖</span>
+        <span class="wym_nav_name">在线客服</span>
+        <span class="wym_nav_desc">硅基流动 AI 大模型驱动的智能对话客服</span>
+      </a>
+      <a class="wym_nav_card" href="kb.html">
+        <span class="wym_nav_icon">📚</span>
+        <span class="wym_nav_name">知识库管理</span>
+        <span class="wym_nav_desc">文档上传解析与基于知识库的 RAG 智能问答</span>
+      </a>
+      <a class="wym_nav_card" href="vision.html">
+        <span class="wym_nav_icon">🔍</span>
+        <span class="wym_nav_name">图像识别</span>
+        <span class="wym_nav_desc">上传图片，AI 视觉模型生成中文描述</span>
+      </a>
+      <a class="wym_nav_card" href="asr.html">
+        <span class="wym_nav_icon">🎙️</span>
+        <span class="wym_nav_name">语音识别</span>
+        <span class="wym_nav_desc">上传语音，AI 模型识别并输出文字</span>
+      </a>
+      <a class="wym_nav_card" href="llm.html">
+        <span class="wym_nav_icon">🧪</span>
+        <span class="wym_nav_name">LLM 实践测试展示</span>
+        <span class="wym_nav_desc">四项大模型能力的实测记录与截图汇总</span>
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wym_footer">
+    <p>© 2026 吴一鸣（24002120305）课程作业 · 后端服务端口：8305</p>
+  </footer>
+
+  <script src="js/wym_canvas_bg.js"></script>
+  <script src="js/wym_env_hint.js"></script>
+</body>
+</html>

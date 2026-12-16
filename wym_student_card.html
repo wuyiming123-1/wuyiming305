@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<!-- 作者：吴一鸣 | 建立时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash | 功能：学生名片对象演示页（对象属性 + 介绍方法 + 年级升级），可在浏览器右键查看完整源代码 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="吴一鸣的《高级网页设计》课堂实践 - 学生名片对象">
+<title>学生名片对象 · 吴一鸣的课堂实践</title>
+<style>
+    :root {
+        --wym_ink: #17222e;
+        --wym_muted: #65727d;
+        --wym_paper: #f7f4ee;
+        --wym_card: #fffdf9;
+        --wym_line: #d9dedc;
+        --wym_cyan: #007f86;
+        --wym_cyan_light: #d7efeb;
+        --wym_orange: #eb713f;
+        --wym_yellow: #f4c95d;
+        --wym_shadow: 0 18px 45px rgba(23, 34, 46, .10);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        color: var(--wym_ink);
+        background: var(--wym_paper);
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        line-height: 1.75;
+    }
+
+    .wym_shell {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 30px 0 70px;
+    }
+
+    .wym_back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        color: var(--wym_cyan);
+        background: var(--wym_card);
+        border: 1px solid var(--wym_line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .wym_back:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--wym_shadow);
+    }
+
+    .wym_head {
+        margin: 26px 0 30px;
+        padding: 34px 36px;
+        color: #fff;
+        background: linear-gradient(135deg, #17222e, #007f86);
+        border-radius: 20px;
+        box-shadow: var(--wym_shadow);
+    }
+
+    .wym_eyebrow {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 5px 14px;
+        background: rgba(255, 255, 255, .15);
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .wym_head h1 {
+        margin: 0 0 10px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 34px;
+        line-height: 1.3;
+    }
+
+    .wym_head p {
+        margin: 0;
+        color: #d9e3e5;
+        font-size: 15px;
+    }
+
+    .wym_card {
+        margin-bottom: 24px;
+        padding: 26px 28px;
+        background: var(--wym_card);
+        border: 1px solid var(--wym_line);
+        border-radius: 16px;
+    }
+
+    .wym_card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 6px;
+        font-size: 19px;
+    }
+
+    .wym_card h2::before {
+        width: 5px;
+        height: 20px;
+        background: var(--wym_cyan);
+        border-radius: 3px;
+        content: "";
+    }
+
+    .wym_hint {
+        margin: 0 0 18px;
+        color: var(--wym_muted);
+        font-size: 13.5px;
+    }
+
+    .wym_hint b {
+        color: var(--wym_orange);
+    }
+
+    .wym_layout {
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1.05fr .95fr;
+    }
+
+    .wym_namecard {
+        padding: 24px;
+        background: var(--wym_cyan_light);
+        border-radius: 14px;
+    }
+
+    .wym_namecard h3 {
+        margin: 0 0 6px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 22px;
+    }
+
+    .wym_intro {
+        min-height: 62px;
+        margin: 0 0 18px;
+        color: #2f5c62;
+        font-size: 14px;
+        line-height: 1.9;
+    }
+
+    .wym_facts {
+        display: grid;
+        gap: 10px;
+        margin: 0;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .wym_facts div {
+        padding: 10px 12px;
+        background: var(--wym_card);
+        border-radius: 10px;
+    }
+
+    .wym_facts dt {
+        color: var(--wym_muted);
+        font-size: 12px;
+    }
+
+    .wym_facts dd {
+        margin: 3px 0 0;
+        font-weight: 700;
+        font-size: 14px;
+    }
+
+    .wym_actions {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+    }
+
+    .wym_actions button {
+        padding: 10px 22px;
+        color: #fff;
+        background: var(--wym_cyan);
+        border: 0;
+        border-radius: 999px;
+        font: inherit;
+        font-size: 14px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: background .2s, transform .2s;
+    }
+
+    .wym_actions button:hover {
+        background: var(--wym_ink);
+        transform: translateY(-2px);
+    }
+
+    .wym_grade {
+        margin: 0;
+        color: var(--wym_muted);
+        font-size: 14px;
+    }
+
+    .wym_grade strong {
+        color: var(--wym_orange);
+        font-size: 16px;
+    }
+
+    .wym_code {
+        margin: 0;
+        padding: 18px 20px;
+        color: #e7f0ec;
+        background: var(--wym_ink);
+        border-radius: 12px;
+        overflow-x: auto;
+        font: 13px/1.8 Consolas, "Courier New", monospace;
+    }
+
+    .wym_flow {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+
+    .wym_step {
+        padding: 14px 16px;
+        background: var(--wym_paper);
+        border: 1px solid var(--wym_line);
+        border-radius: 12px;
+    }
+
+    .wym_step span {
+        display: block;
+        margin-bottom: 4px;
+        color: var(--wym_orange);
+        font-size: 12px;
+        font-weight: 800;
+        letter-spacing: 1px;
+    }
+
+    .wym_step p {
+        margin: 0;
+        font-size: 13.5px;
+        color: #45525c;
+    }
+
+    footer {
+        margin-top: 34px;
+        color: var(--wym_muted);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    @media (max-width: 720px) {
+        .wym_layout {
+            grid-template-columns: 1fr;
+        }
+        .wym_head {
+            padding: 24px 22px;
+        }
+        .wym_head h1 {
+            font-size: 25px;
+        }
+        .wym_card {
+            padding: 20px 18px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="wym_shell">
+    <a class="wym_back" href="index.html">← 返回目录</a>
+
+    <header class="wym_head">
+        <span class="wym_eyebrow">05 / OBJECT IN ACTION</span>
+        <h1>学生名片对象</h1>
+        <p>用对象属性描述学生资料，通过 introduce() 介绍自己，通过 upgrade() 升级年级。</p>
+    </header>
+
+    <section class="wym_card">
+        <h2>可交互名片</h2>
+        <p class="wym_hint">点“升级年级”按钮，观察 <code>this.grade</code> 被方法修改后，页面文字如何同步刷新。<b>右键 → 查看网页源代码</b> 可看到完整代码。</p>
+        <div class="wym_layout">
+            <div class="wym_namecard">
+                <h3>个人名片</h3>
+                <p class="wym_intro" id="wym_intro" aria-live="polite"></p>
+                <dl class="wym_facts">
+                    <div><dt>姓名</dt><dd>张三</dd></div>
+                    <div><dt>年龄</dt><dd>18 岁</dd></div>
+                    <div><dt>性别</dt><dd>男</dd></div>
+                    <div><dt>爱好</dt><dd>篮球、足球、羽毛球</dd></div>
+                </dl>
+                <div class="wym_actions">
+                    <button type="button" id="wym_upgrade_btn">升级年级</button>
+                    <p class="wym_grade">当前年级：<strong id="wym_grade">大三</strong></p>
+                </div>
+            </div>
+            <div>
+                <pre class="wym_code"><code>var wym_student = {
+    name: "张三",
+    age: 18,
+    sex: "男",
+    hobby: ["篮球", "足球", "羽毛球"],
+    grade: "大三",
+    introduce: function () {
+        return "我的名字叫：" + this.name
+            + "，年龄：" + this.age
+            + "，性别：" + this.sex
+            + "，年级：" + this.grade
+            + "，爱好：" + this.hobby;
+    },
+    upgrade: function () {
+        var wym_grades = ["大一", "大二", "大三", "大四"];
+        var wym_index = wym_grades.indexOf(this.grade);
+        this.grade = wym_index !== -1
+            &amp;&amp; wym_index &lt; wym_grades.length - 1
+            ? wym_grades[wym_index + 1]
+            : "毕业";
+        return this.grade;
+    }
+};</code></pre>
+            </div>
+        </div>
+    </section>
+
+    <section class="wym_card">
+        <h2>方法执行流程</h2>
+        <div class="wym_flow">
+            <div class="wym_step">
+                <span>STEP 01</span>
+                <p>读出 <code>this.grade</code> 当前值，在 <code>["大一","大二","大三","大四"]</code> 里查它的下标。</p>
+            </div>
+            <div class="wym_step">
+                <span>STEP 02</span>
+                <p>下标 <code>+1</code> 就是下一个年级；如果已经是最后一档，则置为“毕业”。</p>
+            </div>
+            <div class="wym_step">
+                <span>STEP 03</span>
+                <p>把新年级写回 <code>this.grade</code>，再调用 <code>introduce()</code> 重新拼介绍语。</p>
+            </div>
+            <div class="wym_step">
+                <span>STEP 04</span>
+                <p>把结果写进页面的两个节点，实现“数据变了页面跟着变”。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="wym_card">
+        <h2>完整源代码</h2>
+        <p class="wym_hint">下面是本页 JS 部分的完整代码，与页面上实际运行的代码一致。</p>
+        <pre class="wym_code"><code>// 功能：定义学生名片对象，提供介绍方法与年级升级方法
+var wym_student = {
+    name: "张三",
+    age: 18,
+    sex: "男",
+    hobby: ["篮球", "足球", "羽毛球"],
+    grade: "大三",
+    // 功能：用 this 取当前对象的属性，拼出自我介绍字符串
+    introduce: function () {
+        return "我的名字叫：" + this.name
+            + "，年龄：" + this.age
+            + "，性别：" + this.sex
+            + "，年级：" + this.grade
+            + "，爱好：" + this.hobby;
+    },
+    // 功能：把年级升一档，已到最后一档则返回“毕业”
+    upgrade: function () {
+        var wym_grades = ["大一", "大二", "大三", "大四"];
+        var wym_index = wym_grades.indexOf(this.grade);
+        this.grade = wym_index !== -1
+            &amp;&amp; wym_index &lt; wym_grades.length - 1
+            ? wym_grades[wym_index + 1]
+            : "毕业";
+        return this.grade;
+    }
+};
+
+var wym_intro = document.getElementById("wym_intro");
+var wym_grade = document.getElementById("wym_grade");
+var wym_upgrade_btn = document.getElementById("wym_upgrade_btn");
+
+// 功能：把对象数据渲染到名片上（首次进入与升级后都会调用）
+function wym_renderCard() {
+    wym_intro.textContent = wym_student.introduce();
+    wym_grade.textContent = wym_student.grade;
+}
+
+// 功能：点击按钮时调用对象的 upgrade() 方法，再刷新名片
+wym_upgrade_btn.addEventListener("click", function () {
+    wym_student.upgrade();
+    wym_renderCard();
+});
+
+wym_renderCard();</code></pre>
+    </section>
+
+    <footer>吴一鸣 · 《高级网页设计》课堂实践 · 学生名片对象</footer>
+</div>
+
+<script>
+    // 功能：定义学生名片对象，提供介绍方法与年级升级方法
+    var wym_student = {
+        name: "张三",
+        age: 18,
+        sex: "男",
+        hobby: ["篮球", "足球", "羽毛球"],
+        grade: "大三",
+        // 功能：用 this 取当前对象的属性，拼出自我介绍字符串
+        introduce: function () {
+            return "我的名字叫：" + this.name
+                + "，年龄：" + this.age
+                + "，性别：" + this.sex
+                + "，年级：" + this.grade
+                + "，爱好：" + this.hobby;
+        },
+        // 功能：把年级升一档，已到最后一档则返回“毕业”
+        upgrade: function () {
+            var wym_grades = ["大一", "大二", "大三", "大四"];
+            var wym_index = wym_grades.indexOf(this.grade);
+            this.grade = wym_index !== -1
+                && wym_index < wym_grades.length - 1
+                ? wym_grades[wym_index + 1]
+                : "毕业";
+            return this.grade;
+        }
+    };
+
+    var wym_intro = document.getElementById("wym_intro");
+    var wym_grade = document.getElementById("wym_grade");
+    var wym_upgrade_btn = document.getElementById("wym_upgrade_btn");
+
+    // 功能：把对象数据渲染到名片上（首次进入与升级后都会调用）
+    function wym_renderCard() {
+        wym_intro.textContent = wym_student.introduce();
+        wym_grade.textContent = wym_student.grade;
+    }
+
+    // 功能：点击按钮时调用对象的 upgrade() 方法，再刷新名片
+    wym_upgrade_btn.addEventListener("click", function () {
+        wym_student.upgrade();
+        wym_renderCard();
+    });
+
+    wym_renderCard();
+</script>
+</body>
+</html>

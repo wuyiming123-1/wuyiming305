@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<!-- 作者：吴一鸣 | 建立时间：2026-12-16 | 大模型：DeepSeek-V4.1-Flash | 功能：JavaScript 对象演示页（属性、方法、删除、遍历、引用赋值），可在浏览器右键查看完整源代码 -->
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="吴一鸣的《高级网页设计》课堂实践 - JavaScript 对象">
+<title>JavaScript 对象 · 吴一鸣的课堂实践</title>
+<style>
+    :root {
+        --wym_ink: #17222e;
+        --wym_muted: #65727d;
+        --wym_paper: #f7f4ee;
+        --wym_card: #fffdf9;
+        --wym_line: #d9dedc;
+        --wym_cyan: #007f86;
+        --wym_cyan_light: #d7efeb;
+        --wym_orange: #eb713f;
+        --wym_yellow: #f4c95d;
+        --wym_shadow: 0 18px 45px rgba(23, 34, 46, .10);
+    }
+
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        color: var(--wym_ink);
+        background: var(--wym_paper);
+        font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+        line-height: 1.75;
+    }
+
+    .wym_shell {
+        width: min(1000px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 30px 0 70px;
+    }
+
+    .wym_back {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 9px 18px;
+        color: var(--wym_cyan);
+        background: var(--wym_card);
+        border: 1px solid var(--wym_line);
+        border-radius: 999px;
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: transform .2s, box-shadow .2s;
+    }
+
+    .wym_back:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--wym_shadow);
+    }
+
+    .wym_head {
+        margin: 26px 0 30px;
+        padding: 34px 36px;
+        color: #fff;
+        background: linear-gradient(135deg, #17222e, #007f86);
+        border-radius: 20px;
+        box-shadow: var(--wym_shadow);
+    }
+
+    .wym_eyebrow {
+        display: inline-block;
+        margin-bottom: 14px;
+        padding: 5px 14px;
+        background: rgba(255, 255, 255, .15);
+        border: 1px solid rgba(255, 255, 255, .3);
+        border-radius: 999px;
+        font-size: 12px;
+        letter-spacing: 2px;
+    }
+
+    .wym_head h1 {
+        margin: 0 0 10px;
+        font-family: Georgia, "Songti SC", serif;
+        font-size: 34px;
+        line-height: 1.3;
+    }
+
+    .wym_head p {
+        margin: 0;
+        color: #d9e3e5;
+        font-size: 15px;
+    }
+
+    .wym_card {
+        margin-bottom: 24px;
+        padding: 26px 28px;
+        background: var(--wym_card);
+        border: 1px solid var(--wym_line);
+        border-radius: 16px;
+    }
+
+    .wym_card h2 {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin: 0 0 6px;
+        font-size: 19px;
+    }
+
+    .wym_card h2::before {
+        width: 5px;
+        height: 20px;
+        background: var(--wym_cyan);
+        border-radius: 3px;
+        content: "";
+    }
+
+    .wym_hint {
+        margin: 0 0 18px;
+        color: var(--wym_muted);
+        font-size: 13.5px;
+    }
+
+    .wym_hint b {
+        color: var(--wym_orange);
+    }
+
+    .wym_console {
+        padding: 16px 18px;
+        color: #e7f0ec;
+        background: var(--wym_ink);
+        border-radius: 12px;
+        font: 13px/1.9 Consolas, "Courier New", monospace;
+        max-height: 360px;
+        overflow: auto;
+    }
+
+    .wym_console_line {
+        display: block;
+        padding: 1px 0;
+        white-space: pre-wrap;
+        word-break: break-all;
+    }
+
+    .wym_console_line.wym_console_note {
+        color: #8fb3ad;
+    }
+
+    .wym_console_line.wym_console_out {
+        color: var(--wym_yellow);
+    }
+
+    .wym_code {
+        margin: 0;
+        padding: 18px 20px;
+        color: #e7f0ec;
+        background: var(--wym_ink);
+        border-radius: 12px;
+        overflow-x: auto;
+        font: 13px/1.8 Consolas, "Courier New", monospace;
+    }
+
+    .wym_tips {
+        display: grid;
+        gap: 12px;
+        margin-top: 18px;
+        grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    }
+
+    .wym_tip {
+        padding: 14px 16px;
+        background: var(--wym_cyan_light);
+        border-radius: 12px;
+    }
+
+    .wym_tip h3 {
+        margin: 0 0 6px;
+        font-size: 15px;
+        color: #0b5f64;
+    }
+
+    .wym_tip p {
+        margin: 0;
+        color: #38626a;
+        font-size: 13.5px;
+    }
+
+    .wym_tip code {
+        padding: 1px 6px;
+        background: #fff;
+        border-radius: 5px;
+        font-family: Consolas, monospace;
+        font-size: 12.5px;
+    }
+
+    footer {
+        margin-top: 34px;
+        color: var(--wym_muted);
+        font-size: 13px;
+        text-align: center;
+    }
+
+    @media (max-width: 620px) {
+        .wym_head {
+            padding: 24px 22px;
+        }
+        .wym_head h1 {
+            font-size: 25px;
+        }
+        .wym_card {
+            padding: 20px 18px;
+        }
+    }
+</style>
+</head>
+<body>
+<div class="wym_shell">
+    <a class="wym_back" href="index.html">← 返回目录</a>
+
+    <header class="wym_head">
+        <span class="wym_eyebrow">04 / JAVASCRIPT OBJECT</span>
+        <h1>JavaScript 对象</h1>
+        <p>属性的读取、方法的调用、属性删除、对象遍历，以及引用赋值的特点。</p>
+    </header>
+
+    <section class="wym_card">
+        <h2>实时运行结果</h2>
+        <p class="wym_hint">下面的输出由页面里的真实 JS 在加载时执行产生。<b>在页面任意空白处右键 → 查看网页源代码</b>，就能看到这一页的完整代码。</p>
+        <div class="wym_console" id="wym_console"></div>
+    </section>
+
+    <section class="wym_card">
+        <h2>知识点小结</h2>
+        <div class="wym_tips">
+            <div class="wym_tip">
+                <h3>属性与方法是两件事</h3>
+                <p>属性描述特征（<code>name</code>、<code>age</code>），方法描述动作（<code>study()</code>）。调用方法必须带括号。</p>
+            </div>
+            <div class="wym_tip">
+                <h3>删除与判断</h3>
+                <p><code>delete</code> 删除成员，<code>"sleep" in student</code> 判断成员是否还存在，返回布尔值。</p>
+            </div>
+            <div class="wym_tip">
+                <h3>引用赋值</h3>
+                <p><code>var o = student</code> 只复制引用地址，两个变量指向同一个对象，改一个另一个也变。</p>
+            </div>
+            <div class="wym_tip">
+                <h3>for...in 遍历</h3>
+                <p>遍历对象可枚举的键名，配合 <code>student[key]</code> 取到对应值。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="wym_card">
+        <h2>完整源代码</h2>
+        <p class="wym_hint">下面是本页 JS 部分的完整代码，与页面上实际运行的代码一致。</p>
+        <pre class="wym_code"><code>// 功能：创建学生对象，演示属性读取、方法调用、删除成员、遍历与引用赋值
+var student = {
+    name: "张三",
+    age: 18,
+    sex: "男",
+    class: "高三一班",
+    hobby: ["看电影", "足球", "看书"],
+    study: function () {
+        return "学习";
+    },
+    sleep: function () {
+        return "睡觉";
+    }
+};
+
+// ① 读取属性
+wymLog("student.name →", student.name);
+
+// ② 调用方法
+wymLog("student.study() →", student.study());
+
+// ③ 删除对象中的方法
+delete student.sleep;
+wymLog('delete student.sleep 之后，"sleep" in student →', ("sleep" in student));
+
+// ④ 遍历对象
+for (var key in student) {
+    wymLog("for...in →", key + " = " + student[key]);
+}
+
+// ⑤ 引用赋值：只复制地址，两个变量指向同一个对象
+var o = student;
+o.name = "王五";
+wymLog("o.name →", o.name);
+wymLog("student.name →", student.name, "（跟着一起变了）");</code></pre>
+    </section>
+
+    <footer>吴一鸣 · 《高级网页设计》课堂实践 · JavaScript 对象</footer>
+</div>
+
+<script>
+    // 功能：向页面控制台面板追加一行输出，type 区分提示行与结果行
+    function wymLog(label, value, extra) {
+        var box = document.getElementById("wym_console");
+        var line = document.createElement("span");
+        line.className = "wym_console_line wym_console_out";
+        var text = label;
+        if (value !== undefined) {
+            text += " " + value;
+        }
+        if (extra) {
+            text += " " + extra;
+        }
+        line.textContent = text;
+        box.appendChild(line);
+    }
+
+    // 功能：创建学生对象，演示属性读取、方法调用、删除成员、遍历与引用赋值
+    var student = {
+        name: "张三",
+        age: 18,
+        sex: "男",
+        class: "高三一班",
+        hobby: ["看电影", "足球", "看书"],
+        study: function () {
+            return "学习";
+        },
+        sleep: function () {
+            return "睡觉";
+        }
+    };
+
+    // ① 读取属性
+    wymLog("student.name →", student.name);
+
+    // ② 调用方法
+    wymLog("student.study() →", student.study());
+
+    // ③ 删除对象中的方法
+    delete student.sleep;
+    wymLog('delete student.sleep 之后，"sleep" in student →', ("sleep" in student));
+
+    // ④ 遍历对象
+    for (var key in student) {
+        wymLog("for...in →", key + " = " + student[key]);
+    }
+
+    // ⑤ 引用赋值：只复制地址，两个变量指向同一个对象
+    var o = student;
+    o.name = "王五";
+    wymLog("o.name →", o.name);
+    wymLog("student.name →", student.name, "（跟着一起变了）");
+</script>
+</body>
+</html>

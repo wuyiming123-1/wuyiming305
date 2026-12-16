@@ -615,6 +615,38 @@
             font-size: 13px;
         }
 
+        /* 内嵌独立页面（吴一鸣补充：让 #objects / #student-card / #functions 直接显示改好的页面） */
+        .wym_embed {
+            position: relative;
+            padding: 12px;
+            background: var(--card);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow);
+        }
+
+        .wym_embed_frame {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            border: 0;
+            background: var(--paper);
+        }
+
+        .wym_embed_open {
+            display: inline-block;
+            margin-top: 12px;
+            padding: 10px 20px;
+            color: var(--card);
+            background: var(--cyan);
+            font-size: 14px;
+            font-weight: 700;
+            transition: background .2s;
+        }
+
+        .wym_embed_open:hover {
+            background: var(--ink);
+        }
+
         @media (max-width: 760px) {
             .page-shell {
                 width: min(100% - 28px, 560px);
@@ -648,6 +680,14 @@
                 align-items: start;
                 flex-direction: column;
                 gap: 8px;
+            }
+
+            .wym_embed {
+                padding: 8px;
+            }
+
+            .wym_embed_frame {
+                height: 1000px !important;
             }
         }
     </style>
@@ -714,31 +754,31 @@
                         <span class="module-link">进入页面</span>
                     </a>
 
-                    <a class="module" href="#objects">
+                    <a class="module" href="wym_js_object.html">
                         <div>
                             <span class="module-number">04 / JAVASCRIPT</span>
                             <h3>JavaScript 对象</h3>
                             <p>对象的属性与方法、属性删除、遍历，以及引用赋值的特点。</p>
                         </div>
-                        <span class="module-link">查看板块</span>
+                        <span class="module-link">进入页面</span>
                     </a>
 
-                    <a class="module" href="#student-card">
+                    <a class="module" href="wym_student_card.html">
                         <div>
                             <span class="module-number">05 / OBJECT IN ACTION</span>
                             <h3>学生名片对象</h3>
                             <p>用学生名片练习对象属性、介绍方法与年级升级。</p>
                         </div>
-                        <span class="module-link">查看板块</span>
+                        <span class="module-link">进入页面</span>
                     </a>
 
-                    <a class="module" href="#functions">
+                    <a class="module" href="wym_js_functions.html">
                         <div>
                             <span class="module-number">06 / JAVASCRIPT FUNCTIONS</span>
                             <h3>JavaScript 函数</h3>
                             <p>认识匿名函数与箭头函数，并体验随机数猜谜游戏。</p>
                         </div>
-                        <span class="module-link">查看板块</span>
+                        <span class="module-link">进入页面</span>
                     </a>
 
                     <a class="module" href="iconfont-1.html">
@@ -876,9 +916,39 @@
                         <span class="module-link">进入页面</span>
                     </a>
 
+                    <a class="module" href="mobile-events/index.html">
+                        <div>
+                            <span class="module-number">22 / MOBILE EVENTS</span>
+                            <h3>移动端触摸事件任务集</h3>
+                            <p>事件侦探观察记录 + 手势卡片滑动切换 + 双指缩放查看器 + 摇一摇抽菜谱。</p>
+                        </div>
+                        <span class="module-link">进入页面</span>
+                    </a>
+
+                    <div class="module">
+                        <div>
+                            <span class="module-number">22B / ONLINE</span>
+                            <h3>移动端任务 · 在线地址</h3>
+                            <p style="line-height:2">
+                                <a href="https://wuyiming123-1.github.io/wuyiming305/mobile-events/" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">GitHub Pages 在线版</a><br>
+                                <a href="https://37kg63k675lirlhg4wj.traesite.cn/" target="_blank" rel="noopener" style="color:var(--cyan);font-weight:700">备用站（大陆访问更快）</a>
+                            </p>
+                        </div>
+                        <span class="module-link" style="color:var(--muted)">手机可打开</span>
+                    </div>
+
+                    <a class="module" href="wym_poems.html">
+                        <div>
+                            <span class="module-number">23 / POEMS API</span>
+                            <h3>古诗词 · 上图下文展示</h3>
+                            <p>Promise.all 并发请求图片与诗文 + 关键词搜索 + 按标题长度排序。需先启动本地服务：node db/server.js（端口 3004）。</p>
+                        </div>
+                        <span class="module-link">进入页面</span>
+                    </a>
+
                     <div class="module coming-soon">
                         <div>
-                            <span class="module-number">22 / NEXT</span>
+                            <span class="module-number">24 / NEXT</span>
                             <h3>后续模块</h3>
                             <p>新的网页设计实践将在这里继续添加。</p>
                         </div>
@@ -890,132 +960,33 @@
             <section class="object-section" id="objects" aria-labelledby="objects-title">
                 <div class="section-heading">
                     <h2 id="objects-title">JavaScript 对象</h2>
-                    <p>用一个学生对象认识属性、方法与引用</p>
+                    <p>独立页面 · 页面内可直接右键查看源代码</p>
                 </div>
-                <div class="object-layout">
-                    <article class="object-overview">
-                        <h3>对象 = 属性 + 方法</h3>
-                        <p>属性描述对象的特征，方法描述对象可以执行的动作。学生对象可以保存基本资料、兴趣，也可以定义学习和睡觉的方法。</p>
-                        <dl class="object-facts">
-                            <div><dt>姓名</dt><dd>张三</dd></div>
-                            <div><dt>年龄</dt><dd>18 岁</dd></div>
-                            <div><dt>班级</dt><dd>高三一班</dd></div>
-                            <div><dt>兴趣</dt><dd>电影、足球、阅读</dd></div>
-                        </dl>
-                    </article>
-                    <article class="object-code">
-                        <h3>对象创建与常见操作</h3>
-                        <pre><code>var student = {
-    name: "张三",
-    age: 18,
-    sex: "男",
-    class: "高三一班",
-    hobby: ["看电影", "足球", "看书"],
-    study: function() {
-        console.log("学习");
-    },
-    sleep: function() {
-        console.log("睡觉");
-    }
-};
-
-console.log(student.name);      // 读取属性
-student.study();                // 调用方法
-delete student.sleep;           // 删除属性或方法
-console.log("sleep" in student); // 判断属性是否存在
-
-for (var key in student) {      // 遍历对象
-    console.log(key, student[key]);
-}
-
-var o = student;                // 复制引用，不是复制对象
-o.name = "王五";
-console.log(student.name);      // 王五：两者指向同一个对象</code></pre>
-                    </article>
-                </div>
-                <div class="object-results" aria-label="对象操作结果">
-                    <article class="object-result">
-                        <h3>属性与方法</h3>
-                        <p>可用点语法读取属性并调用方法；使用 <code>delete</code> 删除成员，再用 <code>in</code> 检查是否存在。</p>
-                    </article>
-                    <article class="object-result">
-                        <h3>引用赋值</h3>
-                        <p><code>var o = student</code> 只复制对象的引用。修改 <code>o.name</code> 后，<code>student.name</code> 也会变成“王五”。</p>
-                    </article>
+                <div class="wym_embed">
+                    <iframe class="wym_embed_frame" style="height:1250px" src="wym_js_object.html" title="JavaScript 对象演示页" loading="lazy"></iframe>
+                    <a class="wym_embed_open" href="wym_js_object.html" target="_blank" rel="noopener">在新窗口打开完整页面 ↗</a>
                 </div>
             </section>
 
             <section class="student-card-section" id="student-card" aria-labelledby="student-card-title">
                 <div class="section-heading">
                     <h2 id="student-card-title">学生名片对象</h2>
-                    <p>用对象属性描述学生，并通过方法更新年级</p>
+                    <p>独立页面 · 点按钮真实升级年级，右键可看源代码</p>
                 </div>
-                <div class="student-card-layout">
-                    <article class="student-card-preview">
-                        <h3>个人名片</h3>
-                        <p class="student-card-intro" id="student-card-intro" aria-live="polite"></p>
-                        <dl class="student-card-facts">
-                            <div><dt>姓名</dt><dd>张三</dd></div>
-                            <div><dt>年龄</dt><dd>18 岁</dd></div>
-                            <div><dt>性别</dt><dd>男</dd></div>
-                            <div><dt>爱好</dt><dd>篮球、足球、羽毛球</dd></div>
-                        </dl>
-                        <div class="student-card-actions">
-                            <button type="button" id="upgrade-student">升级年级</button>
-                            <p class="student-card-grade">当前年级：<strong id="student-card-grade">大三</strong></p>
-                        </div>
-                    </article>
-                    <article class="student-card-code">
-                        <h3>对象属性与方法</h3>
-                        <pre><code>var studentCard = {
-    name: "张三",
-    age: 18,
-    sex: "男",
-    hobby: ["篮球", "足球", "羽毛球"],
-    grade: "大三",
-    introduce: function() {
-        return `我的名字叫：${this.name}，年龄：${this.age}，性别：${this.sex}，年级：${this.grade}，爱好：${this.hobby}`;
-    },
-    upgrade: function() {
-        const grades = ["大一", "大二", "大三", "大四"];
-        const index = grades.indexOf(this.grade);
-        this.grade = index !== -1 &amp;&amp; index &lt; grades.length - 1
-            ? grades[index + 1]
-            : "毕业";
-        return this.grade;
-    }
-};</code></pre>
-                    </article>
+                <div class="wym_embed">
+                    <iframe class="wym_embed_frame" style="height:1350px" src="wym_student_card.html" title="学生名片对象演示页" loading="lazy"></iframe>
+                    <a class="wym_embed_open" href="wym_student_card.html" target="_blank" rel="noopener">在新窗口打开完整页面 ↗</a>
                 </div>
             </section>
 
             <section class="function-section" id="functions" aria-labelledby="functions-title">
                 <div class="section-heading">
                     <h2 id="functions-title">JavaScript 函数</h2>
-                    <p>匿名函数、箭头函数与随机数猜谜</p>
+                    <p>独立页面 · 可玩的猜谜游戏，右键可看源代码</p>
                 </div>
-                <div class="function-layout">
-                    <article class="function-game">
-                        <h3>猜猜我是几？</h3>
-                        <p>猜一个 1 到 25 之间的数字，你有 5 次机会。</p>
-                        <form class="guess-form" id="guess-form">
-                            <label for="guess-input">输入你的猜测</label>
-                            <input id="guess-input" type="number" min="1" max="25" step="1" required>
-                            <button type="submit">提交猜测</button>
-                            <button type="button" id="restart-guess">重新开始</button>
-                        </form>
-                        <p class="guess-message" id="guess-message" aria-live="polite">准备好后开始猜吧！</p>
-                    </article>
-                    <article class="function-code">
-                        <h3>函数表达式与箭头函数</h3>
-                        <pre><code>const getRandomNum = (min, max) =>
-    Math.floor(Math.random() * (max - min + 1)) + min;
-
-const playGuessingGame = function () {
-    const answer = getRandomNum(1, 25);
-    // 根据输入进行判断，直到猜中或用完机会
-};</code></pre>
-                    </article>
+                <div class="wym_embed">
+                    <iframe class="wym_embed_frame" style="height:1500px" src="wym_js_functions.html" title="JavaScript 函数与猜谜游戏演示页" loading="lazy"></iframe>
+                    <a class="wym_embed_open" href="wym_js_functions.html" target="_blank" rel="noopener">在新窗口打开完整页面 ↗</a>
                 </div>
             </section>
 
@@ -1035,80 +1006,5 @@ const playGuessingGame = function () {
             吴一鸣 · 《高级网页设计》课堂实践 · 目录持续更新中
         </footer>
     </div>
-    <script>
-        const studentCard = {
-            name: "张三",
-            age: 18,
-            sex: "男",
-            hobby: ["篮球", "足球", "羽毛球"],
-            grade: "大三",
-            introduce: function () {
-                return `我的名字叫：${this.name}，年龄：${this.age}，性别：${this.sex}，年级：${this.grade}，爱好：${this.hobby}`;
-            },
-            upgrade: function () {
-                const grades = ["大一", "大二", "大三", "大四"];
-                const index = grades.indexOf(this.grade);
-                this.grade = index !== -1 && index < grades.length - 1
-                    ? grades[index + 1]
-                    : "毕业";
-                return this.grade;
-            }
-        };
-
-        const studentCardIntro = document.getElementById("student-card-intro");
-        const studentCardGrade = document.getElementById("student-card-grade");
-        const upgradeStudentButton = document.getElementById("upgrade-student");
-
-        studentCardIntro.textContent = studentCard.introduce();
-        upgradeStudentButton.addEventListener("click", function () {
-            studentCardGrade.textContent = studentCard.upgrade();
-            studentCardIntro.textContent = studentCard.introduce();
-        });
-
-        const guessForm = document.getElementById("guess-form");
-        const guessInput = document.getElementById("guess-input");
-        const guessMessage = document.getElementById("guess-message");
-        const restartGuessButton = document.getElementById("restart-guess");
-        const getRandomNum = (min, max) =>
-            Math.floor(Math.random() * (max - min + 1)) + min;
-        let guessAnswer = getRandomNum(1, 25);
-        let guessCount = 0;
-
-        guessForm.addEventListener("submit", function (event) {
-            event.preventDefault();
-            const guess = Number(guessInput.value);
-
-            if (!Number.isInteger(guess) || guess < 1 || guess > 25) {
-                guessMessage.textContent = "请输入 1 到 25 之间的整数。";
-                return;
-            }
-
-            guessCount++;
-            if (guess === guessAnswer) {
-                guessMessage.textContent = `恭喜你，猜对了！你用了 ${guessCount} 次。`;
-                guessInput.disabled = true;
-                guessForm.querySelector('button[type="submit"]').disabled = true;
-            } else if (guessCount === 5) {
-                guessMessage.textContent = `机会用完了，正确答案是 ${guessAnswer}。`;
-                guessInput.disabled = true;
-                guessForm.querySelector('button[type="submit"]').disabled = true;
-            } else {
-                const hint = guess > guessAnswer ? "太大了！" : "太小了！";
-                guessMessage.textContent = `${hint}还剩 ${5 - guessCount} 次机会。`;
-            }
-            guessInput.value = "";
-            guessInput.focus();
-        });
-
-        restartGuessButton.addEventListener("click", function () {
-            guessAnswer = getRandomNum(1, 25);
-            guessCount = 0;
-            guessInput.disabled = false;
-            guessForm.querySelector('button[type="submit"]').disabled = false;
-            guessInput.value = "";
-            guessMessage.textContent = "新的一局开始了，猜猜看！";
-            guessInput.focus();
-        });
-    </script>
 </body>
 </html>
